@@ -1,0 +1,142 @@
+# 📦 Vocab Match Pro – Web App lista para publicar
+
+## 📁 Estructura del proyecto
+
+Crea estos archivos en una carpeta:
+
+```
+index.html
+manifest.json
+sw.js
+icon-192.png
+icon-512.png
+```
+
+---
+
+## 🧠 1. index.html
+
+Copia TODO este código:
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<title>Vocab Match Pro</title>
+<style>
+body{margin:0;font-family:Arial;background:#0f172a;color:white;text-align:center}
+.item{padding:12px;margin:6px;background:#1f2937;border-radius:10px}
+.correct{background:green}
+.wrong{background:red}
+</style>
+</head>
+<body>
+<h2>Vocab Match Pro</h2>
+<div id="game"></div>
+
+<script>
+const pairs=[{es:"gato",en:"cat"},{es:"libro",en:"book"},{es:"lunes",en:"Monday"}];
+let selected=null;
+
+function render(){
+const g=document.getElementById("game");g.innerHTML="";
+pairs.forEach(p=>{
+let d=document.createElement("div");d.textContent=p.es;d.className="item";
+d.onclick=()=>{selected=p};
+g.appendChild(d);
+});
+pairs.forEach(p=>{
+let d=document.createElement("div");d.textContent=p.en;d.className="item";
+d.onclick=()=>{
+if(selected&&selected.en===p.en){d.classList.add("correct")}else{d.classList.add("wrong")}
+selected=null;
+};
+g.appendChild(d);
+});
+}
+
+render();
+
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+</script>
+</body>
+</html>
+```
+
+---
+
+## 📱 2. manifest.json
+
+```json
+{
+  "name": "Vocab Match Pro",
+  "short_name": "VocabGame",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
+```
+
+---
+
+## ⚙️ 3. sw.js
+
+```javascript
+self.addEventListener('install', e => {
+  e.waitUntil(
+    caches.open('app').then(cache => cache.addAll(['./','./index.html']))
+  );
+});
+
+self.addEventListener('fetch', e => {
+  e.respondWith(
+    caches.match(e.request).then(res => res || fetch(e.request))
+  );
+});
+```
+
+---
+
+## 🎨 4. Iconos
+
+Crea 2 imágenes:
+- icon-192.png
+- icon-512.png
+
+👉 Puedes usar cualquier icono simple (ej: bandera 🇪🇸 o libro)
+
+---
+
+## 🚀 5. Publicar (rápido)
+
+### GitHub Pages:
+1. Subir archivos
+2. Settings → Pages
+3. Activar
+
+---
+
+## 📲 Resultado
+
+Tu app será:
+- Instalable en móvil
+- Funciona offline
+- Pantalla completa tipo app
+
+---
+
+## 🔥 Siguiente nivel (si quieres)
+- Guardar puntuaciones
+- Audio
+- Más niveles
+- Diseño premium
+
+👉 Dime y te hago versión App Store-level 😎
